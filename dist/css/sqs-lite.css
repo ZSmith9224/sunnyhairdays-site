@@ -1,0 +1,87 @@
+/* stand-ins for Squarespace's gallery and video scripts (see sqs-lite.js) */
+.swb-video{display:block;width:100%;height:auto;background:#000}
+.sqs-video-background-native{position:absolute;inset:0;overflow:hidden}
+.swb-bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.swb-masonry{display:block!important;position:relative!important}
+.swb-masonry .gallery-masonry-item img{width:100%;height:100%;object-fit:cover;display:block}
+.swb-strips{display:flex!important;flex-wrap:wrap;gap:var(--swb-gap,12px)}
+.swb-strips .gallery-strips-item{position:static!important;transform:none!important;margin:0!important;flex:none}
+.swb-strips .gallery-strips-item img{width:100%;height:100%;object-fit:cover;display:block}
+.swb-reel{position:relative}
+.swb-reel .gallery-reel-wrapper{height:100%;position:relative}
+.swb-reel .gallery-reel-list{display:flex!important;gap:var(--swb-reel-gap,0);height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important}
+.swb-reel .gallery-reel-list::-webkit-scrollbar{display:none}
+.swb-reel .gallery-reel-item{flex:0 0 auto;height:100%;scroll-snap-align:start;position:relative!important;transform:none!important;left:auto!important}
+.swb-reel .gallery-reel-item-wrapper,.swb-reel .gallery-reel-item-src{height:100%;width:100%}
+.swb-reel .gallery-reel-controls{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.swb-reel .gallery-reel-control-btn{pointer-events:auto}
+.swb-lb{position:fixed;inset:0;z-index:100000;background:rgba(10,10,10,.92);display:flex;align-items:center;justify-content:center}
+.swb-lb img{max-width:90vw;max-height:88vh;object-fit:contain}
+.swb-lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer;padding:12px}
+.swb-lb-x{top:14px;right:18px}.swb-lb-p{left:12px;top:50%;transform:translateY(-50%)}.swb-lb-n{right:12px;top:50%;transform:translateY(-50%)}
+.fe-block .sqs-block-video,.fe-block .sqs-block-video .sqs-block-content,.fe-block .sqs-block-video .intrinsic,.fe-block .sqs-block-video .embed-block-wrapper,.fe-block .sqs-native-video{height:100%}
+.fe-block .swb-video{height:100%;object-fit:cover}
+.gallery-masonry,.gallery-strips{display:block}
+/* Squarespace fades blocks in with its own scripts; show them straight away */
+[data-animation-role]{opacity:1!important;transform:none!important}
+.swb-grid{display:grid!important;grid-template-columns:repeat(var(--swb-cols,3),minmax(0,1fr));gap:var(--swb-gap,20px)}
+.swb-grid .gallery-grid-item{position:static!important;width:auto!important;margin:0!important}
+.swb-grid .gallery-grid-item-wrapper{aspect-ratio:var(--swb-ratio,auto);overflow:hidden;height:auto!important;padding:0!important;position:relative}
+.swb-grid .gallery-grid-item img{width:100%;height:100%;object-fit:cover;display:block;position:static!important}
+@media(max-width:767px){.swb-grid{grid-template-columns:repeat(min(var(--swb-cols,3),2),minmax(0,1fr));gap:min(var(--swb-gap,20px),12px)}}
+.swb-show .gallery-slideshow-list,.swb-show .gallery-fullscreen-slideshow-list{position:relative;height:100%}
+.swb-show .gallery-slideshow-item,.swb-show .gallery-fullscreen-slideshow-item{position:absolute!important;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;transform:none!important}
+.swb-show .swb-on{opacity:1;visibility:visible;transition:opacity .6s ease;z-index:1}
+.swb-show .gallery-slideshow-item-wrapper,.swb-show .gallery-slideshow-item-src,.swb-show .gallery-slideshow-item-img,.swb-show .gallery-fullscreen-slideshow-item-wrapper,.swb-show .gallery-fullscreen-slideshow-item-src,.swb-show .gallery-fullscreen-slideshow-item-img{height:100%;width:100%}
+.swb-show .gallery-fullscreen-slideshow-item img{width:100%;height:100%;object-fit:cover}
+.swb-show .gallery-slideshow-item img{width:100%;height:100%;object-fit:contain}
+.swb-show .gallery-slideshow-controls,.swb-show .gallery-fullscreen-slideshow-controls,.swb-show .gallery-fullscreen-slideshow-bullet-nav{z-index:2}
+.gallery-grid-item-wrapper,.gallery-masonry-item-wrapper,.gallery-strips-item-wrapper,.gallery-reel-item-wrapper,.gallery-slideshow-item-wrapper,.gallery-fullscreen-slideshow-item-wrapper{opacity:1!important}
+.gallery-slideshow-thumbnails{display:flex;justify-content:center;margin-top:16px}
+.gallery-slideshow-thumbnails-scroll{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.gallery-slideshow-thumbnails-thumb{flex:0 0 auto;width:52px;height:52px;padding:0;border:0;background:none;opacity:.5;transition:opacity .2s;cursor:pointer}
+.gallery-slideshow-thumbnails-thumb.active,.gallery-slideshow-thumbnails-thumb:hover{opacity:1}
+.gallery-slideshow-thumbnails-image-wrapper{width:100%;height:100%}
+.gallery-slideshow-thumbnails-image-wrapper img{width:100%;height:100%;object-fit:cover;display:block}
+.swb-reel .gallery-reel-item-src{display:block!important;position:relative!important}
+.swb-reel .gallery-reel-item-wrapper{position:relative!important}
+.gallery-reel-item-src,.gallery-slideshow-item-src,.gallery-fullscreen-slideshow-item-src,.gallery-strips-item-src{opacity:1!important}
+.swb-show{overflow:hidden}
+html,body{overflow-x:clip}
+/* background effects: Squarespace hid these photos and redrew them with WebGL; show the photo itself */
+[data-controller^="BackgroundImageFX"] > img{visibility:visible!important;width:100%;height:100%;object-fit:cover}
+[data-controller="BackgroundImageFXFilmGrain"]{position:relative}
+[data-controller="BackgroundImageFXFilmGrain"]::after{content:"";position:absolute;inset:-50%;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:swb-grain 1s steps(6) infinite}
+@keyframes swb-grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){[data-controller="BackgroundImageFXFilmGrain"]::after{animation:none}}
+[data-controller="BackgroundImageFXParallax"]{overflow:hidden}
+[data-controller="BackgroundImageFXParallax"] > img{height:130%!important;position:relative;top:-15%;will-change:transform}
+[data-controller="BackgroundGradient"]{background:linear-gradient(90deg,hsla(var(--lightAccent-hsl),1),hsla(var(--accent-hsl),1))}
+/* fluid image blocks (Squarespace's imageFluid component styles were not available): fill the block, photo fitted inside */
+.fe-block .image-block > .sqs-block-content,.fluid-image-component-root{height:100%;width:100%}
+.fluid-image-animation-wrapper{display:flex;align-items:center;justify-content:center;height:100%;width:100%}
+.fluid-image-container{position:relative;overflow:hidden;height:100%;width:100%}
+.fluid-image-container .js-content-mode-element-wrapper{position:relative;width:100%;height:100%}
+.fluid-image-container img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--image-component-object-fit,cover);object-position:var(--image-component-focal-point,50% 50%)}
+.fluid-image-container .content-fit img{object-fit:contain}
+.fluid-image-container .content-fill img{object-fit:cover}
+/* button blocks (Squarespace's button component styles were not available): the theme's outline pill */
+.sqs-block-button-container{display:flex}
+.fe-block .sqs-block-button .sqs-block-content,.fe-block .sqs-block-button-container{height:100%;width:100%}
+.sqs-block-button-element{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;font-weight:500;letter-spacing:.02em;line-height:normal;cursor:pointer;transition:opacity .1s linear}
+.fe-block .sqs-block-button-element{display:flex;width:100%;height:100%;padding:0 1.3em}
+.sqs-block-button-element:hover{opacity:.8}
+.primary-button-style-outline .sqs-button-element--primary,.secondary-button-style-outline .sqs-button-element--secondary,.tertiary-button-style-outline .sqs-button-element--tertiary{border:1px solid currentColor;background:transparent}
+.primary-button-shape-pill .sqs-button-element--primary,.secondary-button-shape-pill .sqs-button-element--secondary{border-radius:300px}
+.tertiary-button-shape-underline .sqs-button-element--tertiary{border:0;border-bottom:1px solid currentColor;border-radius:0;padding:0}
+main{font-weight:var(--body-font-font-weight,300)}
+/* shape blocks (Squarespace's shape component styles were not available) */
+.fe-block .sqs-block[data-sqsp-block="shape"] .sqs-block-content,.sqs-shape-block-outer-container,.sqs-shape-block-container{width:100%;height:100%}
+.sqs-shape-block-container{display:flex}
+.sqs-shape{width:100%;height:100%;overflow:visible;display:block}
+.sqs-shape > *{fill:var(--shape-block-background-color,#000)}
+.swb-show .swb-prev{opacity:1;visibility:visible;transition:none;z-index:0}
+.swb-show .gallery-slideshow-list{position:absolute!important;top:0;bottom:0;right:0;width:auto!important;height:auto}
+.gallery-slideshow[data-controls-location="side"].swb-show .gallery-slideshow-list{right:3vmax}

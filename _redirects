@@ -1,0 +1,5 @@
+# Old Squarespace addresses (301 = permanent)
+/home-new        /        301
+/home            /        301
+/contact         /#visit  301
+/cart            /        301
