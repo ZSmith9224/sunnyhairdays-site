@@ -44,5 +44,27 @@ def main():
     print("built %d pages into dist/" % len(urls))
 
 
+CF_ANALYTICS = """<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "13f9179b8fb84e928ab5b3431c7c7e68"}'></script><!-- End Cloudflare Web Analytics -->"""
+
+
+def add_analytics(dist="dist"):
+    """Put the Cloudflare Web Analytics beacon before </body> on every built page."""
+    import os
+    n = 0
+    for root, _, files in os.walk(dist):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            p = os.path.join(root, name)
+            h = open(p, encoding="utf-8").read()
+            if "cloudflareinsights" in h or "</body>" not in h:
+                continue
+            i = h.rfind("</body>")
+            open(p, "w", encoding="utf-8").write(h[:i] + CF_ANALYTICS + h[i:])
+            n += 1
+    print("analytics beacon on %d pages" % n)
+
+
 if __name__ == "__main__":
     main()
+    add_analytics()
