@@ -126,4 +126,6 @@ if __name__ == "__main__":
     check_function_routes()
     main()
     add_analytics()
+    from tools.posters import add_posters
+    add_posters()
     hash_versions()
