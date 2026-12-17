@@ -65,6 +65,65 @@ def add_analytics(dist="dist"):
     print("analytics beacon on %d pages" % n)
 
 
+def check_function_routes(root="."):
+    """Stop the build if a Pages Function can hide files that ship with the site.
+
+    A function at functions/<dir>/... answers every request under /<dir>/, and Cloudflare
+    does not fall back to static/<dir>/ by itself. That is how /files/[name].js once hid the
+    game's can images. Any function whose folder also exists in static/ must call next()
+    so the site's own file is served first.
+    """
+    import os
+    fdir, sdir = os.path.join(root, "functions"), os.path.join(root, "static")
+    if not os.path.isdir(fdir):
+        return
+    problems = []
+    for base, _, names in os.walk(fdir):
+        for n in names:
+            if not n.endswith((".js", ".ts")):
+                continue
+            p = os.path.join(base, n)
+            top = os.path.relpath(p, fdir).replace(os.sep, "/").split("/")[0]
+            if top.startswith("_") or "." in top:
+                continue
+            if os.path.isdir(os.path.join(sdir, top)) and os.listdir(os.path.join(sdir, top)):
+                code = open(p, encoding="utf-8").read()
+                if "next(" not in code and "ASSETS.fetch(" not in code:
+                    problems.append("%s answers /%s/ but static/%s/ has files; call next() first" % (p, top, top))
+    if problems:
+        raise SystemExit("BUILD STOPPED:\n  " + "\n  ".join(problems))
+
+
+
+def hash_versions(dist="dist"):
+    """Give every "?v=" link a fingerprint of the file's contents instead of the build time.
+
+    Two deploys in the same minute used to get the same ?v= tag, so browsers and Cloudflare
+    kept serving the older script. Now the tag only changes when the file itself changes.
+    """
+    import os, re, hashlib
+    cache = {}
+
+    def tag(m):
+        path = m.group(1)
+        f = os.path.join(dist, path.lstrip("/"))
+        if path not in cache:
+            cache[path] = hashlib.md5(open(f, "rb").read()).hexdigest()[:10] if os.path.isfile(f) else None
+        return path + "?v=" + (cache[path] or m.group(2))
+
+    pat = re.compile(r"(/[A-Za-z0-9_./~%-]+\.[a-z0-9]+)\?v=([A-Za-z0-9]+)")
+    for root, _, files in os.walk(dist):
+        for n in files:
+            if n.endswith((".html", ".css", ".js")):
+                p = os.path.join(root, n)
+                s = open(p, encoding="utf-8").read()
+                t = pat.sub(tag, s)
+                if t != s:
+                    open(p, "w", encoding="utf-8").write(t)
+
+
 if __name__ == "__main__":
+    check_function_routes()
     main()
     add_analytics()
+    hash_versions()
