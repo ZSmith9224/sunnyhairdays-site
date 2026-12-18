@@ -293,8 +293,14 @@
           list.scrollBy({ left: dir * list.clientWidth * 0.8, behavior: 'smooth' });
         });
       });
+      // when every image fits on screen, centre the row and hide the arrows (nothing to scroll to)
+      function fit() { g.classList.toggle('swb-reel-fits', list.scrollWidth <= list.clientWidth + 2); }
+      fit(); reelSets.push(fit);
+      g.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', fit); });
     });
   }
+  var reelSets = [];
+  window.addEventListener('resize', function () { reelSets.forEach(function (f) { f(); }); });
   // slideshows (simple and full-screen): one image at a time, arrows, dots or thumbnails, autoplay
   function slideshows(root) {
     root.querySelectorAll('.gallery-slideshow:not([data-swb]), .gallery-fullscreen-slideshow:not([data-swb])').forEach(function (g) {
